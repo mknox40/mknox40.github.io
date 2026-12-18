@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>字体乱码怎么修复_网页乱码解决方案_字体编码修复指南</title>
+<meta name="description" content="字体乱码怎么修复？本页系统整理网页中文乱码、字体编码错误、字符集声明缺失等常见问题，提供从原因排查到修复步骤的实用方案。">
+<meta name="keywords" content="字体乱码怎么修复,网页乱码,字体编码,乱码修复,字符集">
+<meta name="author" content="字码修复指南">
+<meta property="og:title" content="字体乱码怎么修复_网页乱码解决方案_字体编码修复指南">
+<meta property="og:description" content="从字符集声明、文件编码到字体回退，全面讲清字体乱码怎么修复。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b4a6b'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23f2f7fa' font-family='sans-serif'%3E字%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#1b4a6b;
+  --brand-2:#2f7fa8;
+  --brand-3:#7fc3d8;
+  --accent:#e2793a;
+  --ink:#17262f;
+  --ink-2:#3d5261;
+  --ink-3:#6a7d8a;
+  --bg:#f4f8fa;
+  --bg-2:#e8f1f5;
+  --card:#ffffff;
+  --line:#d5e2e9;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(23,38,47,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.8;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h1{font-size:clamp(1.7rem,4vw,2.7rem)}
+h2{font-size:clamp(1.35rem,2.6vw,1.9rem)}
+h3{font-size:clamp(1.05rem,1.8vw,1.22rem)}
+p{margin:0 0 1em}
+.skip{position:absolute;left:-999px;top:0;background:var(--brand);color:#fff;padding:.6em 1em;z-index:99}
+.skip:focus{left:8px}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;color:var(--brand);letter-spacing:.5px}
+.logo-mark{
+  width:36px;height:36px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:1.05rem;font-weight:800;
+}
+nav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{
+  display:block;padding:.45rem .7rem;border-radius:8px;font-size:.94rem;color:var(--ink-2);font-weight:600;
+}
+nav a:hover,nav a:focus{background:var(--bg-2);color:var(--brand);text-decoration:none}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:9px;
+  padding:.5rem .8rem;font-size:.95rem;cursor:pointer;font-weight:700;
+}
+.nav-toggle:hover{background:var(--brand-2)}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(1000px 400px at 12% -10%,rgba(127,195,216,.35),transparent 60%),
+    radial-gradient(700px 340px at 92% 10%,rgba(226,121,58,.18),transparent 62%),
+    linear-gradient(160deg,#f7fbfd,#e6f0f5);
+  padding:clamp(2.2rem,6vw,4.6rem) 0 clamp(2rem,5vw,3.4rem);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center}
+.eyebrow{
+  display:inline-block;background:rgba(27,74,107,.1);color:var(--brand);
+  padding:.28rem .8rem;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.4px;margin-bottom:1rem;
+}
+.hero h1 span{color:var(--brand-2)}
+.lead{font-size:clamp(1rem,1.6vw,1.1rem);color:var(--ink-2);max-width:38em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.btn{
+  display:inline-block;border-radius:10px;padding:.72rem 1.25rem;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(27,74,107,.25)}
+.btn-primary:hover{background:var(--brand-2);transform:translateY(-2px);text-decoration:none;color:#fff}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand-2);transform:translateY(-2px);text-decoration:none}
+.hero-figure{
+  background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--line);
+}
+.hero-figure figcaption{font-size:.82rem;color:var(--ink-3);padding:.6rem .9rem;border-top:1px solid var(--line);background:#fbfdfe}
+
+/* stats */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.2rem;
+}
+.stat{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem;
+  text-align:center;box-shadow:var(--shadow);
+}
+.stat b{display:block;font-size:1.5rem;color:var(--brand);line-height:1.2}
+.stat span{font-size:.85rem;color:var(--ink-3)}
+
+/* sections */
+section{padding:clamp(2.4rem,5vw,3.8rem) 0}
+section:nth-of-type(even){background:#fff}
+.sec-head{max-width:46em;margin-bottom:1.8rem}
+.sec-head p{color:var(--ink-2);margin:0}
+.grid{display:grid;gap:1.2rem}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;
+  box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(23,38,47,.12);border-color:var(--brand-3)}
+.card h3{margin-bottom:.5rem}
+.card p{color:var(--ink-2);font-size:.95rem}
+.tagline{font-size:.8rem;font-weight:700;color:var(--accent);letter-spacing:.5px;display:block;margin-bottom:.4rem}
+.icon-box{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--bg-2);color:var(--brand);font-weight:800;margin-bottom:.8rem;font-size:1.05rem;
+}
+
+/* code block */
+.code{
+  background:#12232e;color:#dce9f0;border-radius:12px;padding:1rem 1.1rem;overflow-x:auto;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;line-height:1.7;
+  border:1px solid #1f3b4d;
+}
+.code .c{color:#7fb0c8}
+.code .k{color:#ffb37a}
+
+/* steps */
+.steps{counter-reset:s;display:grid;gap:1rem}
+.step{
+  background:#fff;border:1px solid var(--line);border-left:5px solid var(--brand-2);
+  border-radius:12px;padding:1.1rem 1.2rem;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;
+  box-shadow:var(--shadow);counter-increment:s;
+}
+.step::before{
+  content:counter(s);width:34px;height:34px;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.95rem;
+}
+.step h3{margin:.1rem 0 .35rem}
+.step p{margin:0;color:var(--ink-2);font-size:.95rem}
+
+/* filter + search */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.2rem}
+.search-box{position:relative;flex:1 1 260px}
+.search-box input{
+  width:100%;padding:.68rem .9rem .68rem 2.3rem;border:1px solid var(--line);border-radius:10px;
+  font-size:.95rem;color:var(--ink);background:#fff;
+}
+.search-box input:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(47,127,168,.15);outline:none}
+.search-box::before{
+  content:"⌕";position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:var(--ink-3);font-size:1.1rem;
+}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  background:#fff;border:1px solid var(--line);color:var(--ink-2);border-radius:999px;
+  padding:.4rem .95rem;font-size:.86rem;cursor:pointer;font-weight:600;transition:all .18s ease;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.entry{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;
+  display:flex;flex-direction:column;gap:.5rem;transition:border-color .2s ease,transform .2s ease;
+}
+.entry:hover{border-color:var(--brand-3);transform:translateY(-2px)}
+.entry h3{font-size:1.02rem;margin:0}
+.entry p{font-size:.92rem;color:var(--ink-2);margin:0}
+.entry-meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:.82rem;color:var(--ink-3);margin-top:.2rem}
+.badge{background:var(--bg-2);color:var(--brand);border-radius:6px;padding:.1rem .5rem;font-size:.76rem;font-weight:700}
+.like-btn{
+  margin-left:auto;background:#f5f9fb;border:1px solid var(--line);border-radius:999px;
+  padding:.28rem .75rem;font-size:.82rem;cursor:pointer;color:var(--ink-2);font-weight:700;
+  transition:all .18s ease;
+}
+.like-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn[aria-pressed="true"]{background:#fdeee4;border-color:var(--accent);color:var(--accent-deep,#b95a1e)}
+.empty-tip{display:none;padding:1.2rem;text-align:center;color:var(--ink-3);background:#fff;border:1px dashed var(--line);border-radius:12px}
+.empty-tip.show{display:block}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.75rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:0;padding:1rem 1.1rem;font-size:1rem;font-weight:700;
+  color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  font-family:inherit;
+}
+.faq-q:hover{background:#f8fbfd;color:var(--brand)}
+.faq-q .plus{color:var(--brand-2);font-size:1.2rem;transition:transform .2s ease;flex:0 0 auto}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.1rem 1.05rem;color:var(--ink-2);font-size:.95rem}
+.faq-item.open .faq-a{display:block}
+
+/* table */
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th,td{padding:.75rem .9rem;text-align:left;border-bottom:1px solid var(--line)}
+thead th{background:var(--bg-2);color:var(--brand);font-weight:800}
+tbody tr:hover{background:#f8fbfd}
+tbody tr:last-child td{border-bottom:0}
+
+/* aside / quote */
+.callout{
+  background:linear-gradient(135deg,#1b4a6b,#2f7fa8);color:#e9f4f9;border-radius:var(--radius);
+  padding:1.6rem;box-shadow:var(--shadow);
+}
+.callout h3{color:#fff}
+.callout p{color:#d5e8f1;margin:0}
+.callout ul{margin:.6rem 0 0;padding-left:1.1rem;color:#d5e8f1;font-size:.94rem}
+
+/* action row */
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.mini-btn{
+  background:#fff;border:1px solid var(--line);border-radius:9px;padding:.55rem 1rem;
+  font-size:.9rem;font-weight:700;color:var(--ink-2);cursor:pointer;font-family:inherit;transition:all .18s ease;
+}
+.mini-btn:hover{border-color:var(--brand-2);color:var(--brand);transform:translateY(-2px)}
+.mini-btn.active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* footer */
+footer.site{background:#12232e;color:#9fb8c6;padding:2.4rem 0 1.4rem;margin-top:1rem}
+footer.site h3{color:#e6f1f7;font-size:1rem;margin-bottom:.6rem}
+footer.site a{color:#b9d3e0}
+footer.site a:hover{color:#ffb37a}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+.foot-list{list-style:none;margin:0;padding:0;font-size:.9rem}
+.foot-list li{margin-bottom:.4rem}
+.foot-bottom{border-top:1px solid #22404f;margin-top:1.6rem;padding-top:1rem;font-size:.82rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* toast + modal */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#17262f;color:#fff;padding:.7rem 1.1rem;border-radius:10px;font-size:.9rem;z-index:200;
+  transition:opacity .25s ease,transform .25s ease;box-shadow:0 10px 30px rgba(0,0,0,.28);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{
+  position:fixed;inset:0;background:rgba(18,35,46,.6);display:none;place-items:center;z-index:150;padding:1rem;
+}
+.modal.show{display:grid}
+.modal-box{
+  background:#fff;border-radius:var(--radius);width:min(560px,100%);padding:1.5rem;box-shadow:0 20px 50px rgba(0,0,0,.3);
+  max-height:86vh;overflow:auto;
+}
+.modal-box h3{margin-top:0}
+.modal-close{
+  float:right;background:var(--bg-2);border:0;border-radius:8px;width:32px;height:32px;
+  cursor:pointer;font-size:1.1rem;color:var(--ink-2);font-family:inherit;
+}
+.modal-box label{display:block;font-size:.88rem;font-weight:700;margin:.8rem 0 .3rem;color:var(--ink-2)}
+.modal-box input,.modal-box select,.modal-box textarea{
+  width:100%;padding:.6rem .8rem;border:1px solid var(--line);border-radius:9px;font-size:.92rem;font-family:inherit;color:var(--ink);
+}
+.modal-box textarea{min-height:100px;resize:vertical}
+
+/* back to top */
+.to-top{
+  position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.2rem;cursor:pointer;z-index:120;
+  display:none;place-items:center;box-shadow:0 8px 22px rgba(27,74,107,.35);font-family:inherit;
+}
+.to-top.show{display:grid}
+.to-top:hover{background:var(--brand-2)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+      display:none;box-shadow:0 12px 24px rgba(23,38,47,.1)}
+  nav.open{display:block}
+  nav ul{flex-direction:column;padding:.6rem .9rem;gap:.15rem}
+  nav a{padding:.65rem .6rem}
+  .g2,.g3{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .step{grid-template-columns:1fr;gap:.6rem}
+  .foot-grid{grid-template-columns:1fr}
+  section:nth-of-type(even){background:#fff}
+}
+@media (max-width:420px){
+  .stats{grid-template-columns:1fr}
+  .logo{font-size:1rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#main"><span class="logo-mark" aria-hidden="true">字</span>字体乱码怎么修复</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">菜单</button>
+    <nav id="primaryNav" aria-label="主导航">
+      <ul>
+        <li><a href="#cause">乱码成因</a></li>
+        <li><a href="#steps">修复步骤</a></li>
+        <li><a href="#cases">场景排查</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#tools">处理入口</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">字符集 · 编码声明 · 字体回退</span>
+        <h1 id="heroTitle">字体乱码怎么修复？<span>从根源到落地的完整处理路径</span></h1>
+        <p class="lead">打开网页或文档，看到的是一串问号、方块或“锟斤拷”，本质上是字符编码与字体渲染链路中某一环失配。本页围绕字体乱码怎么修复展开，先讲清乱码的成因，再给出可逐项执行的排查与修复步骤，覆盖网页、文档、脚本、字体文件四类高频场景。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#steps">查看修复步骤</a>
+          <a class="btn btn-ghost" href="#cases">进入场景排查</a>
+        </div>
+        <div class="stats" aria-label="关键数据">
+          <div class="stat"><b>UTF-8</b><span>首选统一编码</span></div>
+          <div class="stat"><b>4 步</b><span>基础排查流程</span></div>
+          <div class="stat"><b>12 类</b><span>常见乱码场景</span></div>
+          <div class="stat"><b>0 失配</b><span>声明与存储一致</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=900&q=70" alt="屏幕上的代码与字符编码信息，用于说明字体乱码怎么修复的排查场景" width="900" height="600" loading="lazy">
+        <figcaption>字符从存储到显示，中间任何一处编码不一致，都会表现为字体乱码。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="cause" aria-labelledby="causeTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="causeTitle">乱码不是“字坏了”，而是编码链路对不上</h2>
+        <p>讨论字体乱码怎么修复之前，需要先区分三类问题：字符编码错误、声明缺失、字体缺失。三者症状不同，处理办法也不同，混在一起排查往往越修越乱。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">01</div>
+          <span class="tagline">字符编码错误</span>
+          <h3>存储编码与读取编码不一致</h3>
+          <p>文件实际以 GBK 保存，读取端却按 UTF-8 解码，中文立刻变成“锟斤拷”或一串问号。这类乱码与字体无关，换字体无法修复，只能统一编码或指定正确解码方式。</p>
+        </article>
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">02</div>
+          <span class="tagline">声明缺失</span>
+          <h3>缺少 charset 声明</h3>
+          <p>网页头部没有 <code>meta charset</code>，或 HTTP 响应头与页面内声明冲突，浏览器只能猜测编码。猜测失准时，整页中文乱码，标题与正文一起出问题。</p>
+        </article>
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">03</div>
+          <span class="tagline">字体缺失</span>
+          <h3>字体文件不包含目标字形</h3>
+          <p>编码正确但字体里没有中文、生僻字或符号，浏览器会显示方块或回退字体。此时乱码修复的重点是字体族声明、字体包安装或字形子集补全。</p>
+        </article>
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">04</div>
+          <span class="tagline">传输与转换</span>
+          <h3>二次转码导致信息丢失</h3>
+          <p>数据在导出、复制、接口传输过程中被反复转码，不可逆的替换字符已经写进文本，后续怎么调整都无法完全还原，只能回到原始文件重新导出。</p>
+        </article>
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">05</div>
+          <span class="tagline">环境差异</span>
+          <h3>系统语言与默认编码不同</h3>
+          <p>不同操作系统、数据库客户端、终端工具的默认编码不一致，导致同一份数据在一台机器上正常、在另一台机器上乱码。字体乱码修复要先对齐环境。</p>
+        </article>
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">06</div>
+          <span class="tagline">字体子集</span>
+          <h3>网页字体按需裁剪过度</h3>
+          <p>为压缩体积对字体做子集化，只保留了部分字符，动态新增内容落在子集之外，就会显示为空白或方块。这类问题需要重新生成字形子集。</p>
+        </article>
+      </div>
+      <div class="callout" style="margin-top:1.4rem">
+        <h3>先判断，再动手</h3>
+        <p>字体乱码怎么修复，第一步永远不是换字体，而是定位是哪一环出问题。可以按这个顺序判断：看乱码形态（问号 / 方块 / 生僻字符）→ 看作用范围（单文件 / 单页面 / 全站 / 单软件）→ 看是否可逆（能否通过切换编码恢复）。</p>
+        <ul>
+          <li>问号与“锟斤拷”：编码解码失配，优先检查字符集声明。</li>
+          <li>方块与空白：字体缺少字形，优先检查字体族与子集。</li>
+          <li>仅在某个软件里乱：检查该软件的默认编码与字体配置。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps" aria-labelledby="stepsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="stepsTitle">字体乱码怎么修复：四步基础流程</h2>
+        <p>以下流程适用于网页、文档与数据文件的通用场景。每一步都可独立验证，建议按顺序执行，避免同时改动多个变量。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div>
+            <h3>确认原始编码，不要凭感觉切换</h3>
+            <p>先查看文件或数据的真实编码。网页看响应头 <code>Content-Type: text/html; charset=…</code>；本地文件看编辑器状态栏或使用编码探测工具；数据库看连接字符集。确认原始编码后，再决定是“按原编码读”还是“转换存为 UTF-8”。</p>
+          </div>
+        </article>
+        <article class="step">
+          <div>
+            <h3>统一为 UTF-8，并让声明与存储一致</h3>
+            <p>网页在 <code>&lt;head&gt;</code> 最顶部写 <code>&lt;meta charset="UTF-8"&gt;</code>，服务端响应头同步声明 <code>charset=UTF-8</code>，本地文件也保存为 UTF-8（无 BOM 优先）。三处一致，字体乱码修复的绝大多数编码问题都能解决。</p>
+          </div>
+        </article>
+        <article class="step">
+          <div>
+            <h3>检查字体族与回退链</h3>
+            <p>在 CSS 中给出包含中文字体的回退链，例如 <code>font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;</code>。确认字体文件确实包含目标字形，网页自定义字体注意子集范围覆盖动态内容。</p>
+          </div>
+        </article>
+        <article class="step">
+          <div>
+            <h3>回归验证，防止复发</h3>
+            <p>修复后在多个浏览器与终端复测，检查导出、复制、接口传输环节是否再次破坏编码。把编码规范写进构建流程与提交检查，才是彻底的乱码修复。</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid g2" style="margin-top:1.4rem">
+        <div class="card">
+          <h3>网页最小正确写法</h3>
+          <pre class="code"><span class="c">&lt;!-- 字符集声明放在 head 内最靠前的位置 --&gt;</span>
+<span class="k">&lt;meta</span> charset=<span class="c">"UTF-8"</span><span class="k">&gt;</span>
+<span class="k">&lt;meta</span> http-equiv=<span class="c">"Content-Type"</span> content=<span class="c">"text/html; charset=UTF-8"</span><span class="k">&gt;</span></pre>
+          <p>两行二选一即可，现代写法优先使用 <code>meta charset</code>。声明必须出现在任何可能包含中文的元素之前。</p>
+        </div>
+        <div class="card">
+          <h3>服务端响应头同步</h3>
+          <pre class="code"><span class="c"># 常见服务端配置示例</span>
+Content-Type: text/html; charset=utf-8
+<span class="c"># 文件保存为 UTF-8 无 BOM，避免头部出现隐藏字符</span></pre>
+          <p>响应头优先级高于页面内声明。若两者冲突，浏览器通常按响应头解析，这也是“改了标签仍然乱码”的常见原因。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" aria-labelledby="casesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="casesTitle">场景排查：不同场景下的字体乱码怎么修复</h2>
+        <p>乱码发生在不同位置，处理入口差别很大。下面按场景列出排查要点，可用标签筛选，也可直接搜索关键词。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label class="skip" for="caseSearch">搜索排查场景</label>
+          <input id="caseSearch" type="search" placeholder="搜索场景，如 网页、文档、数据库、字体…" autocomplete="off">
+        </div>
+        <div class="chips" id="caseChips" role="group" aria-label="场景标签筛选">
+          <button class="chip" type="button" data-tag="全部" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-tag="网页" aria-pressed="false">网页</button>
+          <button class="chip" type="button" data-tag="文档" aria-pressed="false">文档</button>
+          <button class="chip" type="button" data-tag="数据" aria-pressed="false">数据</button>
+          <button class="chip" type="button" data-tag="字体" aria-pressed="false">字体</button>
+        </div>
+      </div>
+
+      <div class="grid g3" id="caseList">
+        <article class="entry" data-tag="网页" data-key="html meta charset 浏览器 中文乱码 页面">
+          <span class="badge">网页</span>
+          <h3>HTML 页面打开全中文乱码</h3>
+          <p>先看响应头字符集，再看 <code>meta charset</code> 是否位于 head 顶部。若两者不一致，以响应头为准；修复后强制刷新，排除缓存旧版本。</p>
+          <div class="entry-meta">
+            <span>处理时长约 3 分钟</span>
+            <button class="like-btn" type="button" aria-pressed="false" data-count="128">♥ <span>128</span></button>
+          </div>
+        </article>
+        <article class="entry" data-tag="网页" data-key="css 字体族 回退 中文 方块 缺字">
+          <span class="badge">网页</span>
+          <h3>编码正常但中文显示为方块</h3>
+          <p>这是典型的字体缺失。检查 CSS 的 font-family 回退链，为中文字体补上明确族名；自定义字体需确认字形子集覆盖所需字符。</p>
+          <div class="entry-meta">
+            <span>处理时长约 5 分钟</span>
+            <button class="like-btn" type="button" aria-pressed="false" data-count="96">♥ <span>96</span></button>
+          </div>
+        </article>
+        <article class="entry" data-tag="文档" data-key="txt csv 记事本 打开 乱码 编码 另存为">
+          <span class="badge">文档</span>
+          <h3>记事本打开 TXT 出现锟斤拷</h3>
+          <p>文件原本多为 GBK 编码。用编辑器打开并指定 GBK 读取，确认正常后另存为 UTF-8，再统一使用该编码分发，避免二次失配。</p>
+          <div class="entry-meta">
+            <span>处理时长约 2 分钟</span>
+            <button class="like-btn" type="button" aria-pressed="false" data-count="205">♥ <span>205</span></button>
+          </div>
+        </article>
+        <article class="entry" data-tag="文档" data-key="word pdf 字体 嵌入 缺字 替换">
+          <span class="badge">文档</span>
+          <h3>PDF 或 Word 换电脑后字体错乱</h3>
+          <p>源文件中使用了本机特有字体，接收方没有安装就会回退。字体乱码修复方式为嵌入字体、转曲或替换为通用中文字体后再分发。</p>
+          <div class="entry-meta">
+            <span>处理时长约 6 分钟</span>
+            <button class="like-btn" type="button" aria-pressed="false" data-count="154">♥ <span>154</span></button>
+          </div>
+        </article>
+        <article class="entry" data-tag="数据" data-key="数据库 客户端 连接 字符集 乱码">
+          <span class="badge">数据</span>
+          <h3>数据库查询结果中文乱码</h3>
+          <p>依次检查表字符集、连接字符集与客户端显示字符集，三处统一为 UTF-8 系列。连接串中显式指定字符集，可避免默认值差异导致的问题。</p>
+          <div class="entry-meta">
+            <span>处理时长约 8 分钟</span>
+            <button class="like-btn" type="button" aria-pressed="false" data-count="177">♥ <span>177</span></button>
+          </div>
+        </article>
+        <article class="entry" data-tag="数据" data-key="接口 api json 传输 乱码 转义">
+          <span class="badge">数据</span>
+          <h3>接口返回的 JSON 中文变乱码</h3>
+          <p>确认响应头声明与响应体实际编码一致，避免中间层重复转码。前端解析前不要额外按错误字符集解码，统一走 UTF-8 才能根治。</p>
+          <div class="entry-meta">
+            <span>处理时长约 5 分钟</span>
+            <button class="like-btn" type="button" aria-pressed="false" data-count="88">♥ <span>88</span></button>
+          </div>
+        </article>
+        <article class="entry" data-tag="字体" data-key="字体文件 安装 字形 缺失 生僻字">
+          <span class="badge">字体</span>
+          <h3>生僻字不显示，只出现方块</h3>
+          <p>说明当前字体缺少对应字形。为文本指定覆盖更全的字体，或在字体族末尾增加系统通用中文字体作为兜底，保证缺字时自动回退。</p>
+          <div class="entry-meta">
+            <span>处理时长约 4 分钟</span>
+            <button class="like-btn" type="button" aria-pressed="false" data-count="143">♥ <span>143</span></button>
+          </div>
+        </article>
+        <article class="entry" data-tag="字体" data-key="webfont 子集 动态 内容 空白">
+          <span class="badge">字体</span>
+          <h3>网页字体子集过小导致新内容空白</h3>
+          <p>重新生成包含完整字符范围的字体子集，或对动态文本改用系统字体回退。字体子集策略需要在体积与覆盖范围之间取平衡。</p>
+          <div class="entry-meta">
+            <span>处理时长约 10 分钟</span>
+            <button class="like-btn" type="button" aria-pressed="false" data-count="71">♥ <span>71</span></button>
+          </div>
+        </article>
+        <article class="entry" data-tag="网页" data-key="缓存 旧版本 乱码 强制刷新">
+          <span class="badge">网页</span>
+          <h3>修复后仍乱码，多为缓存旧文件</h3>
+          <p>浏览器或 CDN  caching 了旧版本文件，导致新声明未生效。清理缓存、刷新 CDN 并给静态资源加版本号，是常见的乱码修复收尾动作。</p>
+          <div class="entry-meta">
+            <span>处理时长约 2 分钟</span>
+            <button class="like-btn" type="button" aria-pressed="false" data-count="112">♥ <span>112</span></button>
+          </div>
+        </article>
+        <article class="entry" data-tag="数据" data-key="excel csv 分隔符 乱码 导入">
+          <span class="badge">数据</span>
+          <h3>Excel 打开 CSV 中文排成乱码</h3>
+          <p>表格软件默认按本地编码解析 CSV。导入时显式选择 UTF-8，或在导出阶段使用带 BOM 的 UTF-8，能明显减少乱码修复的反复。</p>
+          <div class="entry-meta">
+            <span>处理时长约 3 分钟</span>
+            <button class="like-btn" type="button" aria-pressed="false" data-count="198">♥ <span>198</span></button>
+          </div>
+        </article>
+        <article class="entry" data-tag="文档" data-key="邮件 附件 正文 乱码 编码">
+          <span class="badge">文档</span>
+          <h3>邮件正文与附件名乱码</h3>
+          <p>邮件头与正文编码不一致时，客户端可能错误显示。统一采用 UTF-8 编码发送，并对附件文件名做正确编码声明，可降低乱码概率。</p>
+          <div class="entry-meta">
+            <span>处理时长约 4 分钟</span>
+            <button class="like-btn" type="button" aria-pressed="false" data-count="64">♥ <span>64</span></button>
+          </div>
+        </article>
+        <article class="entry" data-tag="字体" data-key="系统 字体 缺失 终端 乱码">
+          <span class="badge">字体</span>
+          <h3>终端或命令行中文显示错乱</h3>
+          <p>检查终端字符集设置与等宽字体的中文字形支持。切换支持中文的等宽字体，并把终端编码设为 UTF-8，即可完成这一场景的乱码修复。</p>
+          <div class="entry-meta">
+            <span>处理时长约 3 分钟</span>
+            <button class="like-btn" type="button" aria-pressed="false" data-count="57">♥ <span>57</span></button>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有匹配的场景，请更换关键词或切换标签。</p>
+
+      <div class="actions">
+        <button class="mini-btn" id="copyLink" type="button">复制本页链接</button>
+        <button class="mini-btn" id="favBtn" type="button" aria-pressed="false">☆ 收藏本页</button>
+        <button class="mini-btn" id="shareBtn" type="button">分享给同事</button>
+        <button class="mini-btn" id="reportBtn" type="button">提交一次排查反馈</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="compareTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="compareTitle">编码类型对照：选错字符集是乱码的起点</h2>
+        <p>不同字符集可表示的字符范围不同。网页与跨平台交换统一使用 UTF-8，历史文件迁移时按实际情况转换，可显著减少字体乱码修复的工作量。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="skip">常见字符集对比表</caption>
+          <thead>
+            <tr><th scope="col">字符集</th><th scope="col">中文支持</th><th scope="col">适用场景</th><th scope="col">注意事项</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>UTF-8</td><td>完整</td><td>网页、接口、跨平台文件</td><td>推荐首选，声明与存储保持一致</td></tr>
+            <tr><td>GBK / GB18030</td><td>完整</td><td>历史中文文档、旧系统</td><td>迁移时注意不可逆替换字符</td></tr>
+            <tr><td>ISO-8859-1</td><td>不支持</td><td>早期西文页面</td><td>中文会直接显示为问号</td></tr>
+            <tr><td>UTF-16</td><td>完整</td><td>部分本地资源文件</td><td>注意字节序与 BOM 处理</td></tr>
+            <tr><td>ASCII</td><td>不支持</td><td>纯英文脚本与配置</td><td>写入中文会丢失信息</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-top:1.4rem">
+        <h3>迁移提示</h3>
+        <p>把历史文件批量转换为 UTF-8 之前先备份。已经出现替换字符的内容无法靠编码转换找回，需要回到未损坏的源头重新导出，再执行字体乱码修复流程。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools" aria-labelledby="toolsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="toolsTitle">处理入口与工具选择建议</h2>
+        <p>工具只是载体，判断标准更重要。下面按任务类型给出建议，帮助你在遇到字体乱码怎么修复时更快选到合适的方式。</p>
+      </div>
+      <div class="grid g2">
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">A</div>
+          <h3>网页端排查</h3>
+          <p>使用浏览器开发者工具查看响应头与文档字符集，确认 <code>meta charset</code> 位于 head 顶部。若乱码只出现在个别语言版本，检查该页面的模板是否遗漏了字符集声明。</p>
+        </article>
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">B</div>
+          <h3>本地文件处理</h3>
+          <p>选择支持编码指示的编辑器，先正确读取再另存为目标编码。批量文件建议先抽样验证，避免错误转换造成不可逆损失，影响后续乱码修复。</p>
+        </article>
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">C</div>
+          <h3>字体配置检查</h3>
+          <p>列出每个环境的可用中文字体，确认回退链末端有通用字体。自定义字体检查子集覆盖范围，保证特殊符号与生僻字不会落到空白字形。</p>
+        </article>
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">D</div>
+          <h3>流程化防复发</h3>
+          <p>在构建流程中校验字符集声明、文件编码与字体子集，把字体乱码修复的经验固化成检查项，比事后反复救火更省成本。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="faqTitle">常见问答：字体乱码怎么修复的典型疑问</h2>
+        <p>以下问题按读者提问频率整理，点击标题展开查看。若仍有疑问，可通过页面下方的反馈入口提交排查信息。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">网页已经声明 UTF-8，为什么还是乱码？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>先检查响应头是否也声明了 UTF-8，响应头优先级更高；再确认文件实际保存编码确实为 UTF-8，而不是只改了编辑器显示设置；最后排除浏览器或 CDN 缓存了旧版本文件。三处逐一核对，通常都能定位。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">乱码和缺字方块有什么区别？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>问号、“锟斤拷”这类乱码说明编码解码不一致；方块、空白说明编码正确但字体缺少对应字形。前者调整字符集，后者调整字体族与字形子集，处理方向完全不同。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">已经乱码的文本还能恢复吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>取决于是否发生了不可逆替换。如果只是读取方式错了，用正确编码重新打开即可恢复；如果内容已被替换字符覆盖并保存，只能回到原始文件重新导出，再执行完整的乱码修复流程。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">为什么同一份文件在不同电脑表现不一样？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>多与系统默认编码、已安装字体、软件字符集设置相关。统一使用 UTF-8 并给出完整字体回退链，可以让不同环境下的显示结果趋近一致，减少字体乱码修复的重复返工。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">自定义网页字体一定要做子集吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>子集可以减小体积，但会限制可用字符范围。若页面包含动态内容、用户输入或生僻字，建议放宽子集范围，或为特殊文本单独指定系统字体回退，避免出现方块。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">有没有一劳永逸避免乱码的做法？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>有标准路径：全链路统一 UTF-8，声明与存储一致，字体回退链完整，构建流程加入编码校验。做到这四点，绝大多数字体乱码问题都能在发布前被拦住。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="authorTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="authorTitle">关于本页内容与更新说明</h2>
+      </div>
+      <div class="grid g2">
+        <article class="card">
+          <h3>内容说明</h3>
+          <p>本页围绕字体乱码怎么修复整理通用排查思路，覆盖网页、文档、数据与字体四类常见场景。内容按“判断成因—执行修复—验证防复发”组织，便于直接对照操作。</p>
+          <button class="mini-btn" id="authorBtn" type="button">查看作者信息</button>
+        </article>
+        <article class="card">
+          <h3>更新记录</h3>
+          <p>最近一次内容校对时间为 2026 年 12 月 3 日。后续会根据读者反馈补充新的排查场景，如异步加载内容乱码、字体子集动态生成等内容。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>字体乱码怎么修复</h3>
+        <p style="font-size:.9rem">围绕字符集声明、文件编码、字体回退与字形子集，提供字体乱码修复思路与场景化排查建议，帮助你在各类环境中定位并解决乱码问题。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul class="foot-list">
+          <li><a href="#cause">乱码成因</a></li>
+          <li><a href="#steps">修复步骤</a></li>
+          <li><a href="#cases">场景排查</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关主题</h3>
+        <ul class="foot-list">
+          <li><a href="#steps">网页乱码修复</a></li>
+          <li><a href="#compareTitle">编码字符集对照</a></li>
+          <li><a href="#tools">字体配置检查</a></li>
+          <li><a href="#authorTitle">内容与更新</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 字体乱码怎么修复 · 字符集与字体编码修复指南</span>
+      <span>内容校对：2026-12-03</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" type="button" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">信息</h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"字体乱码怎么修复",
+  "url":"https://example.com/",
+  "description":"字体乱码怎么修复？系统整理网页中文乱码、字体编码错误、字符集声明缺失等常见问题，提供从原因排查到修复步骤的实用方案。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"字体乱码怎么修复",
+    "description":"字符集与字体编码修复指南"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var primaryNav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', function(){
+    var open = primaryNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  primaryNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      primaryNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 场景搜索与标签筛选 */
+  var searchInput = document.getElementById('caseSearch');
+  var chips = document.querySelectorAll('#caseChips .chip');
+  var entries = Array.prototype.slice.call(document.querySelectorAll('#caseList .entry'));
+  var emptyTip = document.getElementById('emptyTip');
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    entries.forEach(function(el){
+      var tagOk = activeTag === '全部' || el.getAttribute('data-tag') === activeTag;
+      var text = (el.textContent + ' ' + (el.getAttribute('data-key') || '')).toLowerCase();
+      var qOk = q === '' || text.indexOf(q) !== -1;
+      var show = tagOk && qOk;
+      el.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    if(visible === 0){
+      emptyTip.classList.add('show');
+    } else {
+      emptyTip.classList.remove('show');
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener('input', function(){
+    applyFilter();
+    if(searchInput.value.trim() !== '' && document.querySelectorAll('#caseList .entry:not([style*="display: none"])').length === 0){
+      showToast('未匹配到场景，可尝试更换关键词');
+    }
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      if(pressed){
+        btn.setAttribute('aria-pressed','false');
+        span.textContent = base;
+      } else {
+        btn.setAttribute('aria-pressed','true');
+        span.textContent = base + 1;
+      }
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 复制链接 */
+  var copyLink = document.getElementById('copyLink');
+  copyLink.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){
+        fallbackCopy(url);
+      });
+    } else {
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+    catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  /* 收藏状态切换 */
+  var favBtn = document.getElementById('favBtn');
+  favBtn.addEventListener('click', function(){
+    var on = favBtn.getAttribute('aria-pressed') === 'true';
+    if(on){
+      favBtn.setAttribute('aria-pressed','false');
+      favBtn.classList.remove('active');
+      favBtn.textContent = '☆ 收藏本页';
+      showToast('已取消收藏');
+    } else {
+      favBtn.setAttribute('aria-pressed','true');
+      favBtn.classList.add('active');
+      favBtn.textContent = '★ 已收藏';
+      showToast('已收藏本页，方便下次查看');
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    showToast('已生成分享提示：可直接发送当前页面链接给同事');
+  });
+
+  /* 弹窗通用 */
+  var modal = document.getElementById('infoModal');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalBody = document.getElementById('modalBody');
+  var modalClose = document.getElementById('modalClose');
+
+  function openModal(title, html){
+    modalTitle.textContent = title;
+    modalBody.innerHTML = html;
+    modal.classList.add('show');
+    modalClose.focus();
+  }
+  function closeModal(){
+    modal.classList.remove('show');
+  }
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){
+    if(e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('show')) closeModal();
+  });
+
+  /* 反馈弹窗 */
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    openModal('提交排查反馈',
+      '<p>请描述你遇到的乱码现象，便于归类分析。提交后会在本地给出确认提示。</p>' +
+      '<label for="fbType">乱码类型</label>' +
+      '<select id="fbType">' +
+        '<option>网页编码错乱</option>' +
+        '<option>字体缺字显示方块</option>' +
+        '<option>文档或表格乱码</option>' +
+        '<option>数据库或接口乱码</option>' +
+      '</select>' +
+      '<label for="fbDesc">现象描述</label>' +
+      '<textarea id="fbDesc" placeholder="例如：页面标题中文显示为锟斤拷，meta charset 已写 UTF-8"></textarea>' +
+      '<div class="actions"><button class="btn btn-primary" id="fbSubmit" type="button">提交反馈</button>' +
+      '<button class="btn btn-ghost" id="fbCancel" type="button">先不提交</button></div>'
+    );
+    var submit = document.getElementById('fbSubmit');
+    var cancel = document.getElementById('fbCancel');
+    submit.addEventListener('click', function(){
+      var desc = document.getElementById('fbDesc').value.trim();
+      if(desc === ''){
+        showToast('请先填写现象描述');
+        return;
+      }
+      closeModal();
+      showToast('反馈已收到，感谢补充排查信息');
+    });
+    cancel.addEventListener('click', closeModal);
+  });
+
+  /* 作者信息弹窗 */
+  document.getElementById('authorBtn').addEventListener('click', function(){
+    openModal('作者与内容信息',
+      '<p><strong>内容方向：</strong>字符集、编码声明、字体回退与字形子集等字体乱码修复主题。</p>' +
+      '<p><strong>编写方式：</strong>按“判断成因—执行修复—验证防复发”的结构组织内容，便于读者逐项对照操作。</p>' +
+      '<p><strong>校对时间：</strong>2026 年 12 月 3 日。</p>' +
+      '<p><strong>使用建议：</strong>遇到乱码时先判断属于编码问题还是字体问题，再按其对应章节处理，不要同时改动多个变量。</p>'
+    );
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+})();
+</script>
+</body>
+  </html>
